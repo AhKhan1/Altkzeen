@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Information Form</title>
+    <title>نموذج معلومات الشركة</title>
     <style>
         * {
             margin: 0;
@@ -12,19 +12,20 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Arial', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #1e3a8a 0%, #fbbf24 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            direction: rtl;
         }
 
         .language-switcher {
             position: fixed;
             top: 20px;
-            right: 20px;
+            left: 20px;
             display: flex;
             gap: 10px;
             z-index: 1000;
@@ -108,7 +109,7 @@
 
         .required-asterisk {
             color: #dc2626;
-            margin-left: 3px;
+            margin-right: 3px;
         }
 
         input[type="text"],
@@ -122,6 +123,9 @@
             font-size: 1em;
             transition: border-color 0.3s, box-shadow 0.3s;
             background: #f9fafb;
+            font-family: 'Arial', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: right;
+            direction: rtl;
         }
 
         input[type="text"]:focus,
@@ -147,8 +151,9 @@
             appearance: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fbbf24' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 12px center;
-            padding-right: 35px;
+            background-position: left 12px center;
+            padding-left: 35px;
+            padding-right: 12px;
         }
 
         .photo-upload {
@@ -189,6 +194,7 @@
             border-radius: 8px;
             object-fit: cover;
             border: 2px solid #fbbf24;
+            flex-shrink: 0;
         }
 
         .photo-preview {
@@ -250,7 +256,7 @@
             border-radius: 8px;
             margin-bottom: 20px;
             display: none;
-            border-left: 4px solid #10b981;
+            border-right: 4px solid #10b981;
         }
 
         @media (max-width: 600px) {
@@ -273,7 +279,7 @@
             }
 
             .language-switcher {
-                right: 10px;
+                left: 10px;
                 top: 10px;
                 gap: 5px;
             }
@@ -287,29 +293,29 @@
 </head>
 <body>
     <div class="language-switcher">
-        <button class="lang-btn active" onclick="window.location.href='index.html'">English</button>
-        <button class="lang-btn" onclick="window.location.href='index-arabic.html'">العربية</button>
+        <button class="lang-btn active" onclick="window.location.href='index.html'">العربية</button>
+        <button class="lang-btn" onclick="window.location.href='index-en.html'">English</button>
     </div>
 
     <div class="container">
         <div class="success-message" id="successMessage">
-            ✓ Information submitted successfully! File saved.
+            ✓ تم إرسال المعلومات بنجاح! تم حفظ الملف.
         </div>
 
         <form id="companyForm">
-            <h1>Company Information</h1>
+            <h1>معلومات الشركة</h1>
 
             <!-- Legal Identity Section -->
             <div class="form-section">
-                <div class="section-title">Legal Identity</div>
+                <div class="section-title">الهوية القانونية</div>
 
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="companyName">
-                            Company Legal Name As Registered
                             <span class="required-asterisk">*</span>
+                            اسم الشركة القانوني المسجل
                         </label>
-                        <input type="text" id="companyName" name="companyName" required placeholder="Enter company legal name">
+                        <input type="text" id="companyName" name="companyName" required placeholder="أدخل اسم الشركة القانوني">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -317,10 +323,10 @@
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="crNumber">
-                            Commercial Registration (CR) Number
                             <span class="required-asterisk">*</span>
+                            رقم السجل التجاري
                         </label>
-                        <input type="text" id="crNumber" name="crNumber" required placeholder="Enter CR number">
+                        <input type="text" id="crNumber" name="crNumber" required placeholder="أدخل رقم السجل التجاري">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -328,28 +334,28 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="country">
-                            Country of Registration
                             <span class="required-asterisk">*</span>
+                            دولة التسجيل
                         </label>
                         <select id="country" name="country" required>
-                            <option value="">Select Country</option>
-                            <option value="Saudi Arabia">Saudi Arabia</option>
-                            <option value="United Arab Emirates">United Arab Emirates</option>
-                            <option value="Kuwait">Kuwait</option>
-                            <option value="Qatar">Qatar</option>
-                            <option value="Bahrain">Bahrain</option>
-                            <option value="Oman">Oman</option>
-                            <option value="Other">Other</option>
+                            <option value="">اختر الدولة</option>
+                            <option value="Saudi Arabia">المملكة العربية السعودية</option>
+                            <option value="United Arab Emirates">الإمارات العربية المتحدة</option>
+                            <option value="Kuwait">الكويت</option>
+                            <option value="Qatar">قطر</option>
+                            <option value="Bahrain">البحرين</option>
+                            <option value="Oman">عمان</option>
+                            <option value="Other">أخرى</option>
                         </select>
                         <span class="error-message"></span>
                     </div>
 
                     <div class="form-group">
                         <label for="vatNumber">
-                            VAT / Tax Number
                             <span class="required-asterisk">*</span>
+                            رقم الضريبة / ضريبة القيمة المضافة
                         </label>
-                        <input type="text" id="vatNumber" name="vatNumber" required placeholder="Enter VAT/Tax number">
+                        <input type="text" id="vatNumber" name="vatNumber" required placeholder="أدخل رقم الضريبة">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -357,10 +363,10 @@
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="officeAddress">
-                            Registered Office Address
                             <span class="required-asterisk">*</span>
+                            عنوان المكتب المسجل
                         </label>
-                        <input type="text" id="officeAddress" name="officeAddress" required placeholder="Enter full registered office address">
+                        <input type="text" id="officeAddress" name="officeAddress" required placeholder="أدخل العنوان الكامل للمكتب المسجل">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -368,10 +374,10 @@
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="phoneNumber">
-                            Official Phone Number
                             <span class="required-asterisk">*</span>
+                            رقم الهاتف الرسمي
                         </label>
-                        <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Enter official phone number">
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="أدخل رقم الهاتف الرسمي">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -379,13 +385,13 @@
 
             <!-- Additional Info Section -->
             <div class="form-section">
-                <div class="section-title">Additional Info</div>
+                <div class="section-title">معلومات إضافية</div>
 
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="website">
-                            Company Website
                             <span class="required-asterisk">*</span>
+                            موقع الويب الرسمي
                         </label>
                         <input type="url" id="website" name="website" required placeholder="https://example.com">
                         <span class="error-message"></span>
@@ -395,10 +401,10 @@
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="email">
-                            Official Email Address
                             <span class="required-asterisk">*</span>
+                            عنوان البريد الإلكتروني الرسمي
                         </label>
-                        <input type="email" id="email" name="email" required placeholder="Enter official email address">
+                        <input type="email" id="email" name="email" required placeholder="أدخل البريد الإلكتروني الرسمي">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -406,8 +412,8 @@
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="socialMedia">
-                            Social Media Link
                             <span class="required-asterisk">*</span>
+                            رابط وسائل التواصل الاجتماعي
                         </label>
                         <input type="url" id="socialMedia" name="socialMedia" required placeholder="https://social-media-link.com">
                         <span class="error-message"></span>
@@ -417,28 +423,28 @@
 
             <!-- Authorized Person Details Section -->
             <div class="form-section">
-                <div class="section-title">Authorized Person Details</div>
+                <div class="section-title">تفاصيل الشخص المصرح</div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="personName">
-                            Full Name
                             <span class="required-asterisk">*</span>
+                            الاسم الكامل
                         </label>
-                        <input type="text" id="personName" name="personName" required placeholder="Enter full name">
+                        <input type="text" id="personName" name="personName" required placeholder="أدخل الاسم الكامل">
                         <span class="error-message"></span>
                     </div>
 
                     <div class="form-group">
                         <label for="designation">
-                            Designation
                             <span class="required-asterisk">*</span>
+                            المسمى الوظيفي
                         </label>
                         <select id="designation" name="designation" required>
-                            <option value="">Select Designation</option>
-                            <option value="HR">HR</option>
-                            <option value="Manager">Manager</option>
-                            <option value="Director">Director</option>
+                            <option value="">اختر المسمى</option>
+                            <option value="HR">الموارد البشرية</option>
+                            <option value="Manager">مدير</option>
+                            <option value="Director">مدير تنفيذي</option>
                         </select>
                         <span class="error-message"></span>
                     </div>
@@ -447,19 +453,19 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="idNumber">
-                            ID Number
                             <span class="required-asterisk">*</span>
+                            رقم الهوية
                         </label>
-                        <input type="text" id="idNumber" name="idNumber" required placeholder="Enter ID number">
+                        <input type="text" id="idNumber" name="idNumber" required placeholder="أدخل رقم الهوية">
                         <span class="error-message"></span>
                     </div>
 
                     <div class="form-group">
                         <label for="personEmail">
-                            Email Address
                             <span class="required-asterisk">*</span>
+                            عنوان البريد الإلكتروني
                         </label>
-                        <input type="email" id="personEmail" name="personEmail" required placeholder="Enter email address">
+                        <input type="email" id="personEmail" name="personEmail" required placeholder="أدخل البريد الإلكتروني">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -467,10 +473,10 @@
                 <div class="form-row full">
                     <div class="form-group">
                         <label for="personPhone">
-                            Phone Number
                             <span class="required-asterisk">*</span>
+                            رقم الهاتف
                         </label>
-                        <input type="tel" id="personPhone" name="personPhone" required placeholder="Enter phone number">
+                        <input type="tel" id="personPhone" name="personPhone" required placeholder="أدخل رقم الهاتف">
                         <span class="error-message"></span>
                     </div>
                 </div>
@@ -478,16 +484,16 @@
                 <div class="form-row full photo-upload">
                     <div class="form-group">
                         <label for="photo">
-                            Photo
                             <span class="required-asterisk">*</span>
+                            الصورة
                         </label>
                         <div class="photo-input-wrapper">
                             <input type="file" id="photo" name="photo" accept="image/*" required>
                             <button type="button" class="photo-button" onclick="document.getElementById('photo').click()">
-                                Choose Photo
+                                اختر الصورة
                             </button>
                             <div id="photoPlaceholder" class="photo-placeholder">📷</div>
-                            <img id="photoPreview" class="photo-preview" alt="Photo preview">
+                            <img id="photoPreview" class="photo-preview" alt="معاينة الصورة">
                         </div>
                         <div class="photo-name" id="photoName"></div>
                         <span class="error-message"></span>
@@ -495,7 +501,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="submit-btn">Submit Information</button>
+            <button type="submit" class="submit-btn">إرسال المعلومات</button>
         </form>
     </div>
 
@@ -516,7 +522,7 @@
                     photoPreview.src = event.target.result;
                     photoPreview.classList.add('show');
                     photoPlaceholder.style.display = 'none';
-                    photoName.textContent = `Selected: ${file.name}`;
+                    photoName.textContent = `المختار: ${file.name}`;
                 };
                 reader.readAsDataURL(file);
             }
